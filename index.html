@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FG — Desarrollo &amp; Ciberseguridad</title>
+  <meta name="description" content="Desarrollador en formación: Python, web y seguridad de redes. Herramientas reales, seguras y probadas. Disponible para proyectos freelance.">
+  <link rel="preconnect" href="https://github.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#proyectos">Saltar al contenido</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top"><span class="prompt">fg@</span>portfolio<span class="caret">_</span></a>
+    <nav aria-label="Secciones">
+      <a href="#sobre">Sobre mí</a>
+      <a href="#skills">Skills</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto" class="cta-link">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <p class="eyebrow">Desarrollo &amp; Ciberseguridad defensiva</p>
+      <h1>Construyo herramientas de red<br><span class="accent">reales, seguras y probadas.</span></h1>
+      <p class="lead">
+        Desarrollador en formación — de cero a profesional — especializado en
+        <strong>Python</strong>, <strong>automatización</strong> y
+        <strong>seguridad de redes</strong>. No junto tutoriales: construyo proyectos
+        que funcionan, con tests y buenas prácticas.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn-ghost" href="#contacto">Trabajemos juntos</a>
+      </div>
+      <ul class="hero-stats" aria-label="Resumen">
+        <li><strong>3</strong> proyectos propios</li>
+        <li><strong>600+</strong> tests automatizados</li>
+        <li><strong>CI</strong> verde en cada commit</li>
+      </ul>
+    </section>
+
+    <!-- SOBRE MI -->
+    <section class="section" id="sobre">
+      <h2><span class="num">01</span> Sobre mí</h2>
+      <div class="prose">
+        <p>
+          Estoy aprendiendo desarrollo full-stack y ciberseguridad con un método claro:
+          <strong>construir cosas reales</strong>. Cada concepto nuevo lo bajo a código
+          que corre, se prueba y se versiona en Git.
+        </p>
+        <p>
+          Trabajo con disciplina profesional desde el día uno: código tipado y comentado,
+          validación de toda entrada, <em>timeouts</em> en cada petición, secretos fuera
+          del repo, y una puerta de calidad (linter + tipos + tests) que pasa antes de
+          cada entrega. Mi entorno es Linux (Parrot OS / Termux), 100&nbsp;% terminal.
+        </p>
+        <p class="honest">
+          Soy <strong>junior y lo digo de frente</strong>: lo que ofrezco es trabajo
+          prolijo, ganas enormes y proyectos que podés revisar línea por línea.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <h2><span class="num">02</span> Skills</h2>
+      <div class="skills-grid">
+        <article class="card">
+          <h3>Backend &amp; Scripting</h3>
+          <ul class="tags">
+            <li>Python 3</li><li>stdlib</li><li>type hints</li><li>Flask</li>
+            <li>SQLite / SQL</li><li>CLI</li><li>requests + timeout</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Frontend</h3>
+          <ul class="tags">
+            <li>HTML5 semántico</li><li>CSS3 (Grid/Flexbox)</li>
+            <li>JavaScript ES6+</li><li>Fetch / async</li><li>Mobile-first</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Seguridad &amp; Redes</h3>
+          <ul class="tags">
+            <li>Escaneo de puertos</li><li>Reconocimiento WiFi</li>
+            <li>Hardening de router</li><li>Parrot OS</li><li>Ética / alcance legal</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Herramientas</h3>
+          <ul class="tags">
+            <li>Git / GitHub</li><li>pytest</li><li>ruff + mypy</li>
+            <li>CI (GitHub Actions)</li><li>Linux / Bash</li><li>tmux</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="section" id="proyectos">
+      <h2><span class="num">03</span> Proyectos</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="project-head">
+            <h3>FG — Navaja suiza de red</h3>
+            <span class="badge">Python · CLI</span>
+          </div>
+          <p>
+            Herramienta de línea de comandos para diagnóstico y seguridad defensiva de
+            redes privadas: diagnóstico de conexión, descubrimiento de equipos, escaneo
+            de puertos, reconocimiento WiFi y monitoreo de señal móvil. Solo librería
+            estándar, tipado estricto, validación ética forzada (solo redes propias).
+          </p>
+          <ul class="tags small">
+            <li>stdlib</li><li>mypy strict</li><li>pytest</li><li>CI verde</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="project-head">
+            <h3>Panel-red</h3>
+            <span class="badge">Flask · SQLite · Web</span>
+          </div>
+          <p>
+            Dashboard web de solo lectura que ingiere los reportes de escaneo (JSON),
+            evalúa el riesgo por puerto y servicio, guarda historial en SQLite y lo
+            muestra con export a CSV/PDF. Backend Flask con validación anti DNS-rebinding;
+            frontend HTML/CSS/JS sin librerías externas.
+          </p>
+          <ul class="tags small">
+            <li>Flask</li><li>SQLite</li><li>HTML/CSS/JS</li><li>consultas parametrizadas</li>
+          </ul>
+        </article>
+
+        <article class="project featured">
+          <div class="project-head">
+            <h3>Caso real: auditoría de red doméstica</h3>
+            <span class="badge badge-accent">Caso de estudio</span>
+          </div>
+          <p>
+            Auditoría de seguridad de una red WiFi propia siguiendo el ciclo profesional
+            <strong>auditar → corregir → verificar</strong>: se detectó WPS y UPnP activos,
+            se desactivaron desde el panel del router y se <strong>verificó con un
+            re-escaneo</strong> que el agujero estaba cerrado. Además, segmentación con red
+            de invitados aislada, confirmada midiendo el acceso bloqueado al panel.
+          </p>
+          <ul class="tags small">
+            <li>WPS / UPnP off</li><li>aislamiento L2</li><li>WPA3</li><li>informe reproducible</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <h2><span class="num">04</span> En qué te puedo ayudar</h2>
+      <div class="services">
+        <div class="service">
+          <h3>Automatización en Python</h3>
+          <p>Scripts que te ahorran tiempo: procesar archivos, consumir APIs, armar reportes, tareas repetitivas.</p>
+        </div>
+        <div class="service">
+          <h3>Webs &amp; páginas</h3>
+          <p>Sitios rápidos y responsivos (HTML/CSS/JS), landing pages, pequeños paneles con datos.</p>
+        </div>
+        <div class="service">
+          <h3>Chequeo de seguridad de red</h3>
+          <p>Revisión de la seguridad de tu red/router de casa o PyME: WPS, UPnP, cifrado, red de invitados, con informe claro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section contacto" id="contacto">
+      <h2><span class="num">05</span> Hablemos</h2>
+      <p class="lead center">
+        ¿Tenés un proyecto o una tarea que automatizar? Escribime y lo charlamos sin compromiso.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://github.com/fg2612" target="_blank" rel="noopener">GitHub</a>
+        <!-- FG: reemplazá este enlace por tu email o WhatsApp cuando quieras -->
+        <a class="btn btn-ghost" href="#" data-contact-placeholder>Agregar email / WhatsApp</a>
+      </div>
+      <p class="note">Disponible para proyectos freelance · Trabajo online · Español</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Hecho a mano con HTML, CSS y JS · <span id="year"></span> · FG</p>
+    <a href="#top" class="to-top">↑ Volver arriba</a>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

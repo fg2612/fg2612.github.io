@@ -1,0 +1,183 @@
+/* ===========================================================================
+   Portafolio FG — estilos. Mobile-first, variables CSS, sin librerías externas.
+   Paleta: fondo casi negro + acento verde-terminal. Identidad dev/seguridad.
+   =========================================================================== */
+
+:root {
+  --bg:        #0a0e14;
+  --bg-soft:   #10151f;
+  --bg-card:   #141b26;
+  --border:    #243041;
+  --text:      #c9d4e0;
+  --text-dim:  #8695a8;
+  --accent:    #4ade80;   /* verde terminal */
+  --accent-2:  #38bdf8;   /* cian para matices */
+  --danger:    #f87171;
+  --radius:    14px;
+  --maxw:      960px;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.skip {
+  position: absolute; left: -999px;
+  background: var(--accent); color: #04120a; padding: .6rem 1rem; z-index: 100;
+}
+.skip:focus { left: 1rem; top: 1rem; border-radius: 8px; }
+
+/* ---------- NAV ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  padding: .85rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(10, 14, 20, .82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-family: var(--mono); font-weight: 700; letter-spacing: .3px; }
+.brand .prompt { color: var(--accent); }
+.brand .caret { color: var(--accent); animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.nav nav { display: flex; gap: clamp(.6rem, 2.5vw, 1.4rem); flex-wrap: wrap; font-size: .92rem; }
+.nav nav a { color: var(--text-dim); transition: color .2s; }
+.nav nav a:hover { color: var(--text); }
+.nav nav a.cta-link { color: var(--accent); }
+
+/* ---------- LAYOUT ---------- */
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+.section { padding: clamp(3rem, 8vw, 5.5rem) 0; border-top: 1px solid var(--border); }
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1.8rem;
+  display: flex; align-items: baseline; gap: .7rem;
+}
+h2 .num { font-family: var(--mono); font-size: .9rem; color: var(--accent); }
+
+.prose p, .lead { color: var(--text-dim); max-width: 60ch; }
+.prose p + p { margin-top: 1rem; }
+.prose strong, .lead strong { color: var(--text); }
+.prose .honest {
+  margin-top: 1.4rem; padding: 1rem 1.2rem; border-left: 3px solid var(--accent);
+  background: var(--bg-soft); border-radius: 0 10px 10px 0; color: var(--text);
+}
+
+/* ---------- HERO ---------- */
+.hero { padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
+.eyebrow {
+  font-family: var(--mono); font-size: .85rem; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+}
+.hero h1 {
+  font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; letter-spacing: -.5px;
+  margin-bottom: 1.3rem;
+}
+.hero h1 .accent {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero .lead { font-size: 1.1rem; margin-bottom: 2rem; }
+
+.hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.btn {
+  display: inline-block; padding: .8rem 1.5rem; border-radius: 10px;
+  font-weight: 600; font-size: .98rem; transition: transform .15s, background .2s, border-color .2s;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: #04120a; }
+.btn-primary:hover { background: #6ee79b; }
+.btn-ghost { border-color: var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats {
+  display: flex; gap: clamp(1rem, 5vw, 2.5rem); flex-wrap: wrap;
+  list-style: none; font-size: .92rem; color: var(--text-dim);
+  padding-top: 1.5rem; border-top: 1px dashed var(--border);
+}
+.hero-stats strong { display: block; font-size: 1.5rem; color: var(--accent); font-family: var(--mono); }
+
+/* ---------- SKILLS ---------- */
+.skills-grid {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.3rem;
+}
+.card h3 { font-size: 1.05rem; margin-bottom: .9rem; color: var(--text); }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li {
+  font-family: var(--mono); font-size: .78rem; color: var(--text-dim);
+  background: var(--bg-soft); border: 1px solid var(--border);
+  padding: .25rem .6rem; border-radius: 6px;
+}
+.tags.small li { font-size: .72rem; }
+
+/* ---------- PROYECTOS ---------- */
+.projects { display: grid; gap: 1.1rem; }
+.project {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  transition: border-color .2s, transform .2s;
+}
+.project:hover { border-color: var(--accent); transform: translateY(-3px); }
+.project.featured { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.project-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .8rem; flex-wrap: wrap; margin-bottom: .7rem;
+}
+.project-head h3 { font-size: 1.2rem; }
+.badge {
+  font-family: var(--mono); font-size: .72rem; color: var(--text-dim);
+  border: 1px solid var(--border); padding: .22rem .6rem; border-radius: 20px; white-space: nowrap;
+}
+.badge-accent { color: #04120a; background: var(--accent); border-color: var(--accent); }
+.project p { color: var(--text-dim); margin-bottom: 1rem; }
+
+/* ---------- SERVICIOS ---------- */
+.services { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.service { padding: 1.3rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); }
+.service h3 { font-size: 1.05rem; margin-bottom: .5rem; color: var(--accent); }
+.service p { color: var(--text-dim); font-size: .95rem; }
+
+/* ---------- CONTACTO ---------- */
+.contacto { text-align: center; }
+.contacto h2 { justify-content: center; }
+.lead.center { margin: 0 auto 1.8rem; }
+.contact-links { display: flex; gap: .9rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.note { font-size: .85rem; color: var(--text-dim); font-family: var(--mono); }
+
+/* ---------- FOOTER ---------- */
+footer {
+  max-width: var(--maxw); margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem) 3rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: .85rem; color: var(--text-dim); font-family: var(--mono);
+}
+.to-top { color: var(--accent); }
+
+/* ---------- REVEAL (JS) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .brand .caret { animation: none; }
+}
